@@ -36,4 +36,4 @@ Vercel does not keep writes to a project's files between serverless invocations.
 
 `/api/health` reports whether the database environment is configured. If it is not, the public site still serves the bundled catalog and order requests fall back to WhatsApp; cloud orders and the admin panel show a setup message. After the database and Vercel environment variables are set, the serverless APIs save orders and product changes to Supabase. The service-role key is only read by server-side functions.
 
-The local `start.bat` backend remains available and stores local data in `backend-data/`. Local JSON orders are excluded from GitHub. A Vercel deployment and a local server do not share order records.
+The local `start.bat` backend runs `local-backend/server.js` and stores local data in `backend-data/`. It is kept out of Vercel's root so Vercel serves `index.html` as a static page and handles dynamic endpoints only through `api/` functions. Local JSON orders are excluded from GitHub. A Vercel deployment and a local server do not share order records.

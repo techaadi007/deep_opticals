@@ -6,7 +6,7 @@ try {
   Set-Location -LiteralPath $PSScriptRoot
   Write-Host "Starting Deep Optical website and backend. Keep this window open."
   Write-Host "Store: http://127.0.0.1:3000  |  Admin: http://127.0.0.1:3000/admin.html"
-  node server.js
+  node local-backend/server.js
 } finally {
   [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($passwordPtr)
   Remove-Item Env:ADMIN_PASSWORD -ErrorAction SilentlyContinue

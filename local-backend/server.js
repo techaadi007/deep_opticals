@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const ROOT = __dirname;
+const ROOT = path.resolve(__dirname, '..');
 const DATA = path.join(ROOT, 'backend-data');
 const PRODUCTS_FILE = path.join(DATA, 'products.json');
 const ORDERS_FILE = path.join(DATA, 'orders.json');
