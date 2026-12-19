@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deep Optical Admin</title><link rel="stylesheet" href="admin.css"></head>
+<body><main class="shell">
+  <header class="top"><div><p class="eyebrow">DEEP OPTICAL · STORE MANAGEMENT</p><h1>Admin panel</h1></div><button id="logout" class="button ghost hidden">Log out</button></header>
+  <section id="login" class="panel login"><h2>Admin sign in</h2><p>Use the admin password set when starting the backend.</p><form id="login-form"><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button class="button" type="submit">Sign in</button><p id="login-error" class="error"></p></form></section>
+  <section id="dashboard" class="hidden">
+    <nav class="tabs"><button class="tab active" data-view="products">Products & stock</button><button class="tab" data-view="orders">Orders</button></nav>
+    <section id="products-view" class="panel"><div class="section-head"><div><h2>Catalog & stock</h2><p>Edit product details; changes appear on the storefront.</p></div><input id="product-search" placeholder="Search products or brand"></div>
+      <details class="add-product"><summary class="button">＋ Add product</summary><form id="add-product-form" class="add-grid">
+        <input name="title" required placeholder="Product name"><input name="brand" required placeholder="Brand">
+        <select name="category" required><option value="">Category</option><option>SUNGLASSES</option><option>GOGGLES</option><option>BRANDED GOGGLES</option><option>DAY / NIGHT</option><option>OPTICAL FRAMES</option></select>
+        <input name="subcategory" placeholder="Style / collection"><input name="price" type="number" min="0" placeholder="Price (optional)"><input name="stock" type="number" min="0" placeholder="Stock (optional)">
+        <input name="color" placeholder="Colour / details"><input name="image" placeholder="Image path or URL"><input name="image-file" type="file" accept="image/jpeg,image/png,image/webp"><button class="button" type="submit">Create product</button>
+      </form></details><div id="product-list" class="product-list"></div></section>
+    <section id="orders-view" class="panel hidden"><div class="section-head"><div><h2>Customer orders</h2><p>Customer contact, requested products, and order status.</p></div><button id="refresh-orders" class="button ghost">Refresh</button></div><div id="order-list" class="order-list"></div></section>
+  </section>
+  <p id="global-error" class="error"></p>
+</main><script src="admin.js"></script></body></html>

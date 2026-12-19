@@ -1,0 +1,10 @@
+# Keep customer orders and local backups out of the public repository.
+backend-data/orders.json
+backend-data/*.tmp
+backend-data/*.bak
+.env
+.env.*
+!.env.example
+node_modules/
+Thumbs.db
+Desktop.ini

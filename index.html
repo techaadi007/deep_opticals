@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <!-- Meta & Viewport Setup -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Optical — Eyewear Catalog | Anupgarh, Rajasthan</title>
+
+  <!-- Google Fonts: Outfit (Display) & Plus Jakarta Sans (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Stylesheet (External CSS File) -->
+  <link rel="stylesheet" href="style.css?v=4" />
+
+  <!-- Three.js r128 for Live 3D Aviator Hero Background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+</head>
+<body class="bg-[#07090F] text-slate-100 antialiased selection:bg-emerald-400 selection:text-[#07090F]">
+
+  <!-- Gradient Scroll Progress Indicator -->
+  <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[3px] z-[80] pointer-events-none"></div>
+
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
+  <div class="relative overflow-hidden promo-shimmer bg-gradient-to-r from-[#0B111E] via-[#0F1F23] to-[#0B111E] border-b border-white/10 text-[11px] sm:text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 mx-auto sm:mx-0">
+        <span class="px-2 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-300 font-bold tracking-wide text-[10px]">OFFER</span>
+        <span class="text-slate-200 font-medium">
+          Extra 10% Off — Use Code:
+          <button onclick="copyCoupon('DEEP10')" class="ml-1 px-1.5 py-0.5 rounded bg-emerald-400 text-[#07090F] font-extrabold hover:bg-emerald-300 transition-colors cursor-pointer" title="Click to copy coupon">DEEP10</button>
+          <span class="hidden md:inline text-slate-400"> | BUY 1 GET 1 on Frame + Lens</span>
+        </span>
+      </div>
+      <div class="hidden sm:flex items-center gap-4 text-slate-300 font-medium">
+        <a href="tel:+917340996524" class="hover:text-emerald-300 transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          +91 73409 96524
+        </a>
+        <button onclick="openStoreModal()" class="hover:text-emerald-300 transition-colors">Store Locator</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY GLASSMORPHISM NAVBAR WITH MEGA-MENUS -->
+  <header class="sticky top-0 z-50 bg-[#07090F]/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <!-- Left: Mobile Menu + Brand Logo -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <a href="#hero" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5 text-[#07090F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <circle cx="7" cy="12" r="4" />
+              <circle cx="17" cy="12" r="4" />
+              <path d="M11 12h2M3 12H1.5M22.5 12H21" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white block">DEEP <span class="text-emerald-400">OPTICAL</span></span>
+            <span class="text-[9px] uppercase tracking-[0.2em] text-slate-400 font-semibold hidden sm:block">Vision · Style · Precision</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center: Desktop Navigation & Mega Menu -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-300">
+        <!-- Categories Mega Dropdown -->
+        <div class="relative mega-group">
+          <button onclick="switchTab('ALL', true)" class="px-3.5 py-2 rounded-xl hover:bg-white/5 hover:text-white transition-colors flex items-center gap-1">
+            Shop Brands
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="mega-panel absolute left-0 top-full pt-3 w-[540px] z-50">
+            <div class="bg-[#0C111C] border border-white/15 rounded-2xl p-5 shadow-2xl grid grid-cols-3 gap-5">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-400 mb-2.5">By Collection</p>
+                <ul class="space-y-1.5 text-xs">
+                  <li><button onclick="switchTab('SUNGLASSES', true)" class="hover:text-emerald-300 text-slate-300 transition-colors">Sunglasses</button></li>
+                  <li><button onclick="switchTab('GOGGLES', true)" class="hover:text-emerald-300 text-slate-300 transition-colors">Goggles</button></li>
+                  <li><button onclick="switchTab('BRANDED GOGGLES', true)" class="hover:text-emerald-300 text-slate-300 transition-colors">Branded Goggles</button></li>
+                  <li><button onclick="switchTab('DAY / NIGHT', true)" class="hover:text-emerald-300 text-slate-300 transition-colors">Day / Night</button></li>
+                  <li><button onclick="switchTab('OPTICAL FRAMES', true)" class="hover:text-emerald-300 text-slate-300 transition-colors">Optical Frames</button></li>
+                </ul>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-400 mb-2.5">Brands in your catalogs</p>
+                <ul class="space-y-1.5 text-xs text-slate-300">
+                  <li><button onclick="quickSearch('Maybach')" class="hover:text-emerald-300 transition-colors">Maybach styles</button></li>
+                  <li><button onclick="quickSearch('Rote Sonne Eyewear')" class="hover:text-emerald-300 transition-colors">Rote Sonne Eyewear</button></li>
+                  <li><button onclick="quickSearch('Spaarkle Eyewear')" class="hover:text-emerald-300 transition-colors">Spaarkle Eyewear</button></li>
+                  <li><button onclick="quickSearch('Gucci-style')" class="hover:text-emerald-300 transition-colors">Gucci-style frames</button></li>
+                  <li><button onclick="quickSearch('Mixed designer brands')" class="hover:text-emerald-300 transition-colors">Mixed branded styles</button></li>
+                </ul>
+              </div>
+              <div class="rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-900/20 border border-emerald-400/25 p-3.5 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">New AI Feature</span>
+                  <p class="font-display font-bold text-sm text-white mt-1 leading-snug">Try frames live on your face.</p>
+                </div>
+                <a href="#try-on" class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-emerald-300 hover:text-white">Open Studio →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="switchTab('SUNGLASSES', true)" class="px-3 py-2 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Sunglasses</button>
+        <button onclick="switchTab('GOGGLES', true)" class="px-3 py-2 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Goggles</button>
+        <button onclick="switchTab('BRANDED GOGGLES', true)" class="px-3 py-2 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Branded Goggles</button>
+        <button onclick="switchTab('DAY / NIGHT', true)" class="px-3 py-2 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Day / Night</button>
+        <button onclick="switchTab('OPTICAL FRAMES', true)" class="px-3 py-2 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Optical Frames</button>
+        <a href="#try-on" class="ml-1 px-3.5 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-300 hover:bg-emerald-400 hover:text-[#07090F] transition-colors flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          AI Try-On
+        </a>
+      </nav>
+
+      <!-- Right: Action Icons -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleSearch()" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-colors" aria-label="Search Products">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button onclick="toggleCart()" class="relative px-3.5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#07090F] text-xs font-extrabold transition-colors flex items-center gap-1.5 shadow-lg shadow-emerald-500/20" aria-label="Open Cart">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="cart-count" class="min-w-[18px] h-[18px] px-1 rounded-full bg-[#07090F] text-emerald-300 text-[10px] font-extrabold flex items-center justify-center transition-transform">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Live Search Bar -->
+    <div id="search-bar" class="hidden border-t border-white/10 bg-[#0A0E17]/95">
+      <div class="max-w-3xl mx-auto px-4 py-3 flex items-center gap-2.5">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <input id="search-input" type="text" placeholder="Search brands, categories or catalog sheets..." oninput="handleSearch(this.value)" class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" />
+        <button onclick="clearSearchAndClose()" class="text-xs font-semibold text-slate-400 hover:text-white px-2.5 py-1 rounded-lg bg-white/5">Close</button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#0A0E17] px-4 py-4 space-y-2">
+      <button onclick="switchTab('ALL', true); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-xl bg-white/5 text-sm font-semibold text-white">All Collections</button>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="switchTab('SUNGLASSES', true); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-semibold text-slate-200">Sunglasses</button>
+        <button onclick="switchTab('GOGGLES', true); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-semibold text-slate-200">Goggles</button>
+        <button onclick="switchTab('BRANDED GOGGLES', true); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-semibold text-slate-200">Branded Goggles</button>
+        <button onclick="switchTab('DAY / NIGHT', true); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-semibold text-slate-200">Day / Night</button>
+        <button onclick="switchTab('OPTICAL FRAMES', true); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-semibold text-slate-200">Optical Frames</button>
+        <a href="#lens-lab" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-semibold text-center text-slate-200">Lens Lab</a>
+      </div>
+      <a href="#try-on" onclick="toggleMobileMenu()" class="block w-full text-center px-4 py-2.5 rounded-xl bg-emerald-400 text-[#07090F] text-xs font-extrabold">Launch AI Virtual Try-On</a>
+    </div>
+  </header>
+
+  <!-- 3. 3D BRANDED SUNGLASSES HERO SECTION -->
+  <section id="hero" class="relative overflow-hidden bg-[#07090F] border-b border-white/10 min-h-[580px] sm:min-h-[660px] flex items-center">
+    <!-- Live Three.js 3D Gold-Rim Aviator Background Canvas -->
+    <canvas id="hero-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
+
+    <!-- Atmospheric Lighting & Grid Overlay -->
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(52,211,153,0.14),transparent_55%),radial-gradient(ellipse_at_20%_80%,rgba(234,179,8,0.08),transparent_50%)]"></div>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#07090F]/25 to-[#07090F]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
+      <div class="relative min-h-[430px] sm:min-h-[450px]">
+        <!-- Hero Slide 1: Ray-Ban Aviator Classic -->
+        <div class="hero-slide active absolute inset-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center" data-slide="0">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-md border border-emerald-400/30 text-[11px] font-bold uppercase tracking-widest text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Deep Optical · Sunglasses &amp; Frame Catalog
+            </div>
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.06] text-white">
+              Frames That <br />
+              <span class="bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-200 bg-clip-text text-transparent">Define Your Vision.</span>
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+              Browse the eyewear catalogs shared by Deep Optical. Choose sunglasses, goggles or optical frames, then message us to confirm the exact style, price and availability.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="switchTab('ALL', true)" class="px-6 py-3.5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-[#07090F] text-sm font-extrabold transition-all shadow-xl shadow-emerald-500/20 hover:-translate-y-0.5">
+                Explore Collection
+              </button>
+              <a href="#try-on" class="px-6 py-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/20 text-white text-sm font-bold transition-all backdrop-blur-md flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+                Try On Your Photo
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-5 pt-2 text-xs text-slate-300 font-medium">
+              <span class="flex items-center gap-1.5"><span class="text-emerald-400">✔</span> UV400 Polarized Certified</span>
+              <span class="flex items-center gap-1.5"><span class="text-emerald-400">✔</span> Code DEEP10: Extra 10% Off</span>
+              <span class="flex items-center gap-1.5"><span class="text-emerald-400">✔</span> Pan-India Delivery</span>
+            </div>
+          </div>
+
+          <!-- Floating Glass Showcase Card 1 -->
+          <div class="hidden lg:block lg:col-span-5">
+            <div class="animate-float rounded-3xl bg-white/[0.05] backdrop-blur-xl border border-white/15 p-5 shadow-2xl max-w-sm ml-auto">
+              <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#0B0F19] mb-4">
+                <img src="catalog/catalog-1-01.jpg" alt="Deep Optical sunglasses catalog cover" class="w-full h-full object-contain bg-white" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-400 text-[#07090F] text-[10px] font-extrabold uppercase tracking-wide">Catalog selection</span>
+              </div>
+              <div class="flex items-end justify-between gap-2">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">Sunglasses</p>
+                  <p class="font-display font-bold text-lg text-white">Browse catalog styles</p>
+                  <p class="text-sm font-extrabold text-amber-300 mt-0.5">Price on request</p>
+                </div>
+                <button onclick="switchTab('SUNGLASSES', true)" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-emerald-400 hover:text-[#07090F] text-white text-xs font-bold border border-white/15 transition-colors">Browse</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Slide 2: Oakley Prizm Sport Series -->
+        <div class="hero-slide absolute inset-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center" data-slide="1">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 backdrop-blur-md border border-sky-400/35 text-[11px] font-bold uppercase tracking-widest text-sky-300">
+              <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+              Goggles &amp; Eyewear
+            </div>
+            <h2 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.06] text-white">
+              Zero Glare. <br />
+              <span class="bg-gradient-to-r from-sky-300 via-emerald-300 to-teal-200 bg-clip-text text-transparent">Total Road Clarity.</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+              View the available styles in the catalog and ask the store about the model, lens options and current price.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="switchTab('GOGGLES', true)" class="px-6 py-3.5 rounded-2xl bg-sky-400 hover:bg-sky-300 text-[#07090F] text-sm font-extrabold transition-all shadow-xl shadow-sky-500/20">
+                Shop Goggles
+              </button>
+              <a href="#lens-lab" class="px-6 py-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/20 text-white text-sm font-bold transition-all backdrop-blur-md">
+                Compare Lenses →
+              </a>
+            </div>
+          </div>
+
+          <!-- Floating Glass Showcase Card 2 -->
+          <div class="hidden lg:block lg:col-span-5">
+            <div class="animate-float rounded-3xl bg-white/[0.05] backdrop-blur-xl border border-white/15 p-5 shadow-2xl max-w-sm ml-auto">
+              <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#0B0F19] mb-4">
+                <img src="catalog/catalog-8-01.jpg" alt="Deep Optical goggles catalog cover" class="w-full h-full object-contain bg-white" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-sky-400 text-[#07090F] text-[10px] font-extrabold uppercase tracking-wide">Catalog selection</span>
+              </div>
+              <div class="flex items-end justify-between gap-2">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-widest text-sky-300">Goggles</p>
+                  <p class="font-display font-bold text-lg text-white">Explore available styles</p>
+                  <p class="text-sm font-extrabold text-sky-300 mt-0.5">Price on request</p>
+                </div>
+                <button onclick="switchTab('GOGGLES', true)" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-sky-400 hover:text-[#07090F] text-white text-xs font-bold border border-white/15 transition-colors">Browse</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="flex items-center justify-between pt-8 mt-4 border-t border-white/10">
+        <div class="flex items-center gap-2">
+          <button onclick="goToSlide(0)" class="hero-dot h-2 w-8 rounded-full bg-emerald-400 transition-all" aria-label="Slide 1"></button>
+          <button onclick="goToSlide(1)" class="hero-dot h-2 w-2.5 rounded-full bg-white/25 hover:bg-white/50 transition-all" aria-label="Slide 2"></button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="prevSlide()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white transition-colors" aria-label="Previous Slide">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <button onclick="nextSlide()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white transition-colors" aria-label="Next Slide">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INFINITE BRAND MARQUEE TICKER -->
+  <div class="marquee-wrap overflow-hidden bg-[#0A0E17] border-b border-white/10 py-3.5 select-none">
+    <div class="marquee-track flex items-center gap-10 text-xs sm:text-sm font-display font-bold tracking-[0.2em] uppercase text-slate-400">
+      <span>Ray-Ban</span><span class="text-emerald-400">✦</span>
+      <span>Oakley</span><span class="text-emerald-400">✦</span>
+      <span>Gucci</span><span class="text-emerald-400">✦</span>
+      <span>Carrera</span><span class="text-emerald-400">✦</span>
+      <span>Prada</span><span class="text-emerald-400">✦</span>
+      <span>Tom Ford</span><span class="text-emerald-400">✦</span>
+      <span>Police</span><span class="text-emerald-400">✦</span>
+      <span class="text-emerald-300">Deep Opticals</span><span class="text-emerald-400">✦</span>
+      <span>UV400 Polarized</span><span class="text-emerald-400">✦</span>
+      <span>Ray-Ban</span><span class="text-emerald-400">✦</span>
+      <span>Oakley</span><span class="text-emerald-400">✦</span>
+      <span>Gucci</span><span class="text-emerald-400">✦</span>
+      <span>Carrera</span><span class="text-emerald-400">✦</span>
+      <span>Prada</span><span class="text-emerald-400">✦</span>
+      <span>Tom Ford</span><span class="text-emerald-400">✦</span>
+      <span>Police</span><span class="text-emerald-400">✦</span>
+      <span class="text-emerald-300">Deep Opticals</span><span class="text-emerald-400">✦</span>
+      <span>UV400 Polarized</span><span class="text-emerald-400">✦</span>
+    </div>
+  </div>
+
+  <!-- 5. INTERACTIVE AI VIRTUAL TRY-ON STUDIO -->
+  <section id="try-on" class="py-16 lg:py-24 bg-[#07090F] border-b border-white/10 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-widest mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          AI Auto-Fit Real Eyewear Studio
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">Real Goggles. Auto-Fitted To Your Face.</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">Upload your photo or switch on Live Camera — our landmark scanner automatically fits, scales &amp; angles any selected frame onto your eyes.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Interactive Photo / Live Camera Stage -->
+        <div class="lg:col-span-7 bg-white/[0.04] backdrop-blur-md rounded-3xl border border-white/10 p-4 sm:p-5 shadow-2xl">
+          <!-- Stage Header Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="tryon-upload" class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#07090F] text-xs font-extrabold transition-colors shadow-lg">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M12 4v12m0-12-4 4m4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Upload Photo
+              </label>
+              <input id="tryon-upload" type="file" accept="image/*" onchange="handleTryOnUpload(event)" class="hidden" />
+
+              <button id="tryon-camera-btn" onclick="toggleLiveCamera()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-300 text-xs font-bold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M15 10l4.553-2.276A1 1 0 0 1 21 8.618v6.764a1 1 0 0 1-1.447.894L15 14M5 18h8a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span id="tryon-camera-label">Live Camera</span>
+              </button>
+
+              <button id="tryon-autofit-btn" onclick="runAutoFit(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-emerald-400/20 border border-white/15 hover:border-emerald-400/40 text-white text-xs font-bold transition-colors">
+                <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M9 12h6M12 9v6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Auto-Fit AI
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="resetTryOnPosition()" class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 text-xs font-semibold transition-colors" title="Re-center & Reset">
+                Reset
+              </button>
+              <button onclick="downloadTryOnSnapshot()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white hover:text-[#07090F] border border-white/15 text-white text-xs font-bold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Save Look
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Face + Live Video + Realistic Auto-Fitted Frame Canvas -->
+          <div id="tryon-stage" class="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden bg-[#0B0F19] border border-white/15 select-none touch-none shadow-inner">
+            <img id="tryon-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85" crossorigin="anonymous" onerror="this.onerror=null;this.removeAttribute('crossorigin');this.src='https://placehold.co/900x675/0f172a/34d399?text=Upload+Your+Photo';" alt="Try-On Portrait" class="w-full h-full object-cover object-top pointer-events-none" />
+            <video id="tryon-video" autoplay playsinline muted class="hidden w-full h-full object-cover tryon-mirror-video pointer-events-none"></video>
+
+            <!-- Soft Lighting Vignette -->
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(7,9,15,0.45)_100%)]"></div>
+
+            <!-- AI Face Scan Overlay -->
+            <div id="tryon-scanner" class="hidden pointer-events-none absolute inset-0 z-20 bg-[#07090F]/35 backdrop-blur-[1px]">
+              <div class="scan-laser-line absolute left-6 right-6 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_22px_rgba(52,211,153,0.95)]"></div>
+              <div class="absolute inset-8 sm:inset-12 border border-emerald-400/35 rounded-3xl">
+                <span class="absolute -top-0.5 -left-0.5 w-6 h-6 border-t-2 border-l-2 border-emerald-400 rounded-tl-xl"></span>
+                <span class="absolute -top-0.5 -right-0.5 w-6 h-6 border-t-2 border-r-2 border-emerald-400 rounded-tr-xl"></span>
+                <span class="absolute -bottom-0.5 -left-0.5 w-6 h-6 border-b-2 border-l-2 border-emerald-400 rounded-bl-xl"></span>
+                <span class="absolute -bottom-0.5 -right-0.5 w-6 h-6 border-b-2 border-r-2 border-emerald-400 rounded-br-xl"></span>
+              </div>
+              <div class="absolute bottom-14 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-black/80 border border-emerald-400/50 text-emerald-300 text-xs font-bold tracking-wide whitespace-nowrap">
+                <span id="tryon-scan-text">Scanning face &amp; eye landmarks...</span>
+              </div>
+            </div>
+
+            <!-- Auto-Fitted Photorealistic Eyewear Overlay -->
+            <div id="tryon-glasses" class="tryon-glasses-smooth absolute cursor-grab active:cursor-grabbing z-10" style="left: 50.2%; top: 39.5%; width: 40%; transform: translate(-50%, -50%) perspective(700px) rotate(-1.5deg) rotateY(0deg);">
+              <div id="tryon-svg-holder" class="w-full" style="filter: drop-shadow(0px 7px 6px rgba(0,0,0,0.42)) drop-shadow(0px 14px 18px rgba(0,0,0,0.28));"></div>
+            </div>
+
+            <!-- Status Pill (Top Left) -->
+            <div id="tryon-status-badge" class="pointer-events-none absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-emerald-400/35 text-[11px] font-bold text-emerald-300 flex items-center gap-1.5 shadow-lg">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>Auto-Fit Ready</span>
+            </div>
+
+            <!-- Helper Pill (Bottom Left) -->
+            <div class="pointer-events-none absolute bottom-3 left-3 z-10 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] sm:text-[11px] text-slate-200">
+              Drag frame anytime · Double-click to re-fit
+            </div>
+          </div>
+
+          <!-- Fine-Tune Controls (Sliders) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-4 p-4 rounded-2xl bg-[#07090F]/80 border border-white/10">
+            <div>
+              <div class="flex justify-between text-[11px] mb-1.5">
+                <span class="text-slate-300 font-semibold">Size</span>
+                <span id="tryon-size-val" class="text-emerald-400 font-bold">40%</span>
+              </div>
+              <input id="tryon-size" type="range" min="18" max="85" step="0.5" value="40" oninput="updateTryOnTransform()" class="w-full accent-emerald-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] mb-1.5">
+                <span class="text-slate-300 font-semibold">Bridge Fit</span>
+                <span id="tryon-offset-y-val" class="text-emerald-400 font-bold">0%</span>
+              </div>
+              <input id="tryon-offset-y" type="range" min="-12" max="12" step="0.5" value="0" oninput="updateTryOnTransform()" class="w-full accent-emerald-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] mb-1.5">
+                <span class="text-slate-300 font-semibold">Tilt Angle</span>
+                <span id="tryon-angle-val" class="text-emerald-400 font-bold">-1.5°</span>
+              </div>
+              <input id="tryon-angle" type="range" min="-25" max="25" step="0.5" value="-1.5" oninput="updateTryOnTransform()" class="w-full accent-emerald-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] mb-1.5">
+                <span class="text-slate-300 font-semibold">Shadow</span>
+                <span id="tryon-shadow-val" class="text-emerald-400 font-bold">75%</span>
+              </div>
+              <input id="tryon-shadow" type="range" min="15" max="100" value="75" oninput="updateTryOnTransform()" class="w-full accent-emerald-400 cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Photorealistic Frame, Finish, Lens Tint & Buy Panel -->
+        <div class="lg:col-span-5 bg-white/[0.04] backdrop-blur-md rounded-3xl border border-white/10 p-5 sm:p-6 shadow-2xl space-y-5">
+          <!-- Step 1: Only Available Store Designs (No Prices) -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">1. Select Our Available Designs</p>
+              <span id="tryon-design-count" class="text-[11px] text-slate-400 font-medium">Try Free</span>
+            </div>
+            <!-- Compact Category Filter Pills for Store Inventory -->
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <button onclick="setTryOnFilter('ALL')" data-tofilter="ALL" class="tryon-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-colors bg-emerald-400 text-[#07090F] border-emerald-400">All</button>
+              <button onclick="setTryOnFilter('SUNGLASSES')" data-tofilter="SUNGLASSES" class="tryon-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold border transition-colors bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/30">Sunglasses</button>
+              <button onclick="setTryOnFilter('GOGGLES')" data-tofilter="GOGGLES" class="tryon-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold border transition-colors bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/30">Goggles</button>
+              <button onclick="setTryOnFilter('BRANDED GOGGLES')" data-tofilter="BRANDED GOGGLES" class="tryon-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold border transition-colors bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/30">Branded Goggles</button>
+              <button onclick="setTryOnFilter('DAY / NIGHT')" data-tofilter="DAY / NIGHT" class="tryon-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold border transition-colors bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/30">Day / Night</button>
+              <button onclick="setTryOnFilter('OPTICAL FRAMES')" data-tofilter="OPTICAL FRAMES" class="tryon-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold border transition-colors bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/30">Optical Frames</button>
+            </div>
+            <div id="tryon-frame-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[275px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Step 2: Frame Finish -->
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2.5">2. Frame Finish / Material</p>
+            <div id="tryon-color-swatches" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- Step 3: Real Lens Coating -->
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2.5">3. Real Lens Coating / Tint</p>
+            <div id="tryon-lens-tints" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- Active Fitted Design Card (No Price) -->
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-white/[0.04] to-transparent border border-emerald-400/25 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-16 h-11 rounded-xl bg-white overflow-hidden shrink-0 border border-white/20 shadow-sm">
+                <img id="tryon-selected-thumb" src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=240&q=80" onerror="this.onerror=null;this.src='https://placehold.co/160x110/ffffff/0f172a?text=Deep';" alt="Selected Frame" class="w-full h-full object-cover object-center" />
+              </div>
+              <div class="min-w-0">
+                <p id="tryon-selected-brand" class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">Store catalogue</p>
+                <p id="tryon-selected-name" class="font-display font-bold text-sm text-white truncate">Aviator Classic Polarized</p>
+                <p class="text-[11px] text-slate-400 mt-0.5 truncate">Selected design for live preview</p>
+              </div>
+            </div>
+            <button id="tryon-view-btn" onclick="openTryOnProductDetails()" class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#07090F] text-xs font-extrabold whitespace-nowrap shadow-lg transition-colors shrink-0">
+              View Frame
+            </button>
+          </div>
+
+          <!-- Demo Faces Quick Switch -->
+          <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-[11px] text-slate-400 font-semibold">Demo Faces:</span>
+              <button onclick="setDemoPhoto(0)" class="demo-face-btn w-9 h-9 rounded-full overflow-hidden border-2 border-emerald-400 hover:scale-105 transition-transform" title="Male Studio Portrait">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=140&q=80" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0f172a/34d399?text=M1';" alt="Men Demo 1" class="w-full h-full object-cover object-top" />
+              </button>
+              <button onclick="setDemoPhoto(1)" class="demo-face-btn w-9 h-9 rounded-full overflow-hidden border-2 border-white/20 hover:border-emerald-400 hover:scale-105 transition-transform" title="Female Studio Portrait">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=140&q=80" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0f172a/34d399?text=W1';" alt="Women Demo" class="w-full h-full object-cover object-top" />
+              </button>
+              <button onclick="setDemoPhoto(2)" class="demo-face-btn w-9 h-9 rounded-full overflow-hidden border-2 border-white/20 hover:border-emerald-400 hover:scale-105 transition-transform" title="Male Classic Portrait">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=140&q=80" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0f172a/34d399?text=M2';" alt="Men Demo 2" class="w-full h-full object-cover object-top" />
+              </button>
+            </div>
+            <a href="#bestsellers" class="text-xs font-bold text-emerald-300 hover:text-white underline underline-offset-4">Browse All Frames →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRODUCT CATALOG (SUNGLASSES / GOGGLES / OPTICAL FRAMES) -->
+  <section id="bestsellers" class="py-16 lg:py-24 bg-[#07090F] border-b border-white/10 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Deep Optical · Rajdeep Khosa</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1">Shop By Category</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-1.5">Har product card mein ek frame/model hai. Goggles, Day/Night, Sunglasses aur Optical Frames mein browse karein; brand aur style se bhi filter karein.</p>
+        </div>
+
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2 mb-8">
+        <button onclick="switchTab('ALL')" data-tab="ALL" class="cat-tab px-4 py-2.5 rounded-xl text-xs font-extrabold border transition-all bg-emerald-400 text-[#07090F] border-emerald-400">ALL</button>
+        <button onclick="switchTab('SUNGLASSES')" data-tab="SUNGLASSES" class="cat-tab px-4 py-2.5 rounded-xl text-xs font-bold border transition-all bg-white/[0.04] text-slate-300 border-white/10 hover:border-white/30">SUNGLASSES</button>
+        <button onclick="switchTab('GOGGLES')" data-tab="GOGGLES" class="cat-tab px-4 py-2.5 rounded-xl text-xs font-bold border transition-all bg-white/[0.04] text-slate-300 border-white/10 hover:border-white/30">GOGGLES</button>
+        <button onclick="switchTab('BRANDED GOGGLES')" data-tab="BRANDED GOGGLES" class="cat-tab px-4 py-2.5 rounded-xl text-xs font-bold border transition-all bg-white/[0.04] text-slate-300 border-white/10 hover:border-white/30">BRANDED GOGGLES</button>
+        <button onclick="switchTab('DAY / NIGHT')" data-tab="DAY / NIGHT" class="cat-tab px-4 py-2.5 rounded-xl text-xs font-bold border transition-all bg-white/[0.04] text-slate-300 border-white/10 hover:border-white/30">DAY / NIGHT</button>
+        <button onclick="switchTab('OPTICAL FRAMES')" data-tab="OPTICAL FRAMES" class="cat-tab px-4 py-2.5 rounded-xl text-xs font-bold border transition-all bg-white/[0.04] text-slate-300 border-white/10 hover:border-white/30">OPTICAL FRAMES</button>
+        <label for="brand-select" class="sr-only">Filter by brand</label>
+        <select id="brand-select" onchange="handleBrandFilter()" class="px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/15 text-xs font-semibold text-white focus:outline-none focus:border-emerald-400 cursor-pointer"><option value="">All brands</option></select>
+        <label for="subcategory-select" class="sr-only">Filter by product style</label>
+        <select id="subcategory-select" onchange="handleBrandFilter()" class="px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/15 text-xs font-semibold text-white focus:outline-none focus:border-emerald-400 cursor-pointer"><option value="">All styles</option></select>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- 7. INTERACTIVE POLARIZED LENS LAB -->
+  <section id="lens-lab" class="py-16 lg:py-24 bg-[#07090F] border-b border-white/10 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Optical Technology</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">See The Polarized Difference</h2>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          Drag the comparison slider to experience how Deep Opticals UV400 Polarized lenses eliminate blinding harsh reflections and boost crisp, natural contrast.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+            <p class="font-display font-bold text-sm text-emerald-300">UV400 Shield</p>
+            <p class="text-xs text-slate-400 mt-1">Blocks 100% of harmful UVA &amp; UVB rays.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+            <p class="font-display font-bold text-sm text-sky-300">Zero Glare Polarized</p>
+            <p class="text-xs text-slate-400 mt-1">Eliminates road, water &amp; glass reflections.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+            <p class="font-display font-bold text-sm text-amber-300">Night Drive Contrast</p>
+            <p class="text-xs text-slate-400 mt-1">Softens sharp LED headlight beams safely.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+            <p class="font-display font-bold text-sm text-purple-300">Blue-Cut Digital AR</p>
+            <p class="text-xs text-slate-400 mt-1">Reduces screen eye strain for long work.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Draggable Split Slider -->
+      <div class="lg:col-span-7">
+        <div id="lens-compare" class="relative w-full aspect-[16/10] rounded-3xl overflow-hidden border border-white/15 bg-[#0B0F19] shadow-2xl select-none touch-none">
+          <!-- Base Image: Deep Opticals Polarized (Crisp, Saturated, Clear) -->
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=85" onerror="this.onerror=null;this.src='https://placehold.co/1200x750/0f172a/34d399?text=Polarized+Clear+View';" alt="Deep Opticals Polarized View" class="absolute inset-0 w-full h-full object-cover pointer-events-none" style="filter: contrast(1.16) saturate(1.22) brightness(0.96);" />
+
+          <!-- Overlay Image: Standard Unpolarized Glare -->
+          <div id="lens-overlay" class="absolute inset-0 pointer-events-none" style="clip-path: inset(0 50% 0 0);">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=85" onerror="this.onerror=null;this.src='https://placehold.co/1200x750/334155/cbd5e1?text=Standard+Glare';" alt="Standard Lens Glare" class="absolute inset-0 w-full h-full object-cover" style="filter: brightness(1.38) contrast(0.76) saturate(0.68) blur(0.6px);" />
+            <div class="absolute inset-0 bg-gradient-to-tr from-white/25 via-transparent to-amber-100/20"></div>
+          </div>
+
+          <!-- Labels -->
+          <span class="pointer-events-none absolute top-4 left-4 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-bold text-slate-200">Standard Glare</span>
+          <span class="pointer-events-none absolute top-4 right-4 px-3 py-1 rounded-full bg-emerald-400 text-[#07090F] text-[11px] font-extrabold shadow-lg">Deep Opticals UV400</span>
+
+          <!-- Vertical Handle Line -->
+          <div id="lens-handle" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_16px_rgba(255,255,255,0.85)] pointer-events-none" style="left: 50%;">
+            <div class="w-10 h-10 -ml-5 rounded-full bg-white text-[#07090F] shadow-2xl border-2 border-emerald-400 flex items-center justify-center absolute top-1/2 -translate-y-1/2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path d="M9 18l-6-6 6-6M15 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Accessible Full-Area Invisible Range Slider -->
+          <input id="lens-range" type="range" min="0" max="100" value="50" oninput="updateLensSlider(this.value)" aria-label="Compare Standard vs Polarized Lens" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20" />
+        </div>
+        <p class="text-center text-xs text-slate-400 mt-3">Slide left or right to test Polarized glare reduction</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. COUNT-UP STATS & TRUST STRIP -->
+  <section id="stats-section" class="py-16 bg-[#07090F] border-b border-white/10 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
+        <div class="p-6 rounded-3xl bg-white/[0.04] border border-white/10 text-center">
+          <p class="font-display text-3xl sm:text-4xl font-extrabold text-emerald-400"><span class="counter" data-target="15000">0</span>+</p>
+          <p class="text-xs sm:text-sm text-slate-400 font-medium mt-1">Happy Customers</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-white/[0.04] border border-white/10 text-center">
+          <p class="font-display text-3xl sm:text-4xl font-extrabold text-white"><span class="counter" data-target="120">0</span>+</p>
+          <p class="text-xs sm:text-sm text-slate-400 font-medium mt-1">Original &amp; Designer Styles</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-white/[0.04] border border-white/10 text-center">
+          <p class="font-display text-3xl sm:text-4xl font-extrabold text-amber-300">4.9★</p>
+          <p class="text-xs sm:text-sm text-slate-400 font-medium mt-1">Verified Google Rating</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-white/[0.04] border border-white/10 text-center">
+          <p class="font-display text-3xl sm:text-4xl font-extrabold text-sky-300"><span class="counter" data-target="100">0</span>%</p>
+          <p class="text-xs sm:text-sm text-slate-400 font-medium mt-1">UV400 Lab Tested</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.025] border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-emerald-400/15 text-emerald-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11v12m0 0h4l3-4V8h-7m-7 9a2 2 0 1 0 4 0m9 0a2 2 0 1 0 4 0" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-sm text-white">Fast Pan-India Delivery</p>
+            <p class="text-xs text-slate-400 mt-0.5">Free shipping above ₹999</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.025] border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-emerald-400/15 text-emerald-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-sm text-white">Quality Assured Check</p>
+            <p class="text-xs text-slate-400 mt-0.5">Inspected before dispatch</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.025] border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-emerald-400/15 text-emerald-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-sm text-white">7-Day Easy Exchange</p>
+            <p class="text-xs text-slate-400 mt-0.5">Hassle-free size swaps</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.025] border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-emerald-400/15 text-emerald-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v13m0-13V6a2 2 0 1 1 2 2h-2zm0 0V5.5A2.5 2.5 0 1 0 9.5 8H12zm-7 4h14M5 12a2 2 0 1 1 0-4h14a2 2 0 1 1 0 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-sm text-white">Free Case &amp; Cloth</p>
+            <p class="text-xs text-slate-400 mt-0.5">Included with every pair</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. VERIFIED CUSTOMER REVIEWS -->
+  <section class="py-16 lg:py-24 bg-[#07090F] border-b border-white/10 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Customer Love</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1">Trusted By Thousands</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-3xl bg-white/[0.04] border border-white/10 flex flex-col justify-between">
+          <div>
+            <p class="text-amber-400 text-sm mb-3">★★★★★</p>
+            <p class="text-sm text-slate-300 leading-relaxed">"Ray-Ban Aviator bilkul original quality mila, aur Virtual Try-On se photo pe pehle check karke order kiya tha — exact fit aaya!"</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div>
+              <p class="font-display font-bold text-sm text-white">Rohan Sharma</p>
+              <p class="text-[11px] text-slate-400">Jaipur · Verified Buyer</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300">Original</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-white/[0.04] border border-white/10 flex flex-col justify-between">
+          <div>
+            <p class="text-amber-400 text-sm mb-3">★★★★★</p>
+            <p class="text-sm text-slate-300 leading-relaxed">"Night Driving HD glasses ne highway pe high-beam glare bahut kam kar diya hai. Deep Opticals ki service aur packaging top-notch hai."</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div>
+              <p class="font-display font-bold text-sm text-white">Gurpreet Singh</p>
+              <p class="text-[11px] text-slate-400">Chandigarh · Verified Buyer</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300">Night Pro</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-white/[0.04] border border-white/10 flex flex-col justify-between">
+          <div>
+            <p class="text-amber-400 text-sm mb-3">★★★★★</p>
+            <p class="text-sm text-slate-300 leading-relaxed">"Gucci first copy cat-eye aur rimless titanium frame dono super light &amp; classy hain. Code DEEP10 se extra 10% off bhi mil gaya!"</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div>
+              <p class="font-display font-bold text-sm text-white">Ananya Verma</p>
+              <p class="text-[11px] text-slate-400">New Delhi · Verified Buyer</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-400/15 text-sky-300">Cat-Eye</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. MULTI-COLUMN FOOTER -->
+  <footer class="bg-[#07090F] pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#07090F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <circle cx="7" cy="12" r="4" />
+                <circle cx="17" cy="12" r="4" />
+                <path d="M11 12h2M3 12H1.5M22.5 12H21" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-white">DEEP <span class="text-emerald-400">OPTICAL</span></span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Your trusted destination for Original branded eyewear, premium 7A copy shades, optical frames, blue-cut computer glasses &amp; night driving lenses.
+          </p>
+          <div class="text-xs text-slate-400 space-y-1">
+            <p><strong class="text-slate-200">Rajdeep Khosa:</strong> <a href="tel:+917340996524" class="hover:text-emerald-300">+91 73409 96524</a></p>
+            <p><strong class="text-slate-200">Store:</strong> Dr. Prem Ratan Hospital, Jodhpur Mishthan Bhandar lane, Anupgarh, Rajasthan 335701</p>
+            <p lang="hi">डॉ. प्रेम रतन हॉस्पिटल, जोधपुर मिष्ठान भंडार के सामने वाली गली, अनूपगढ़ (राज.) 335701</p>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-400">Categories</p>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><button onclick="switchTab('SUNGLASSES', true)" class="hover:text-white transition-colors">Sunglasses</button></li>
+            <li><button onclick="switchTab('GOGGLES', true)" class="hover:text-white transition-colors">Goggles</button></li>
+            <li><button onclick="switchTab('BRANDED GOGGLES', true)" class="hover:text-white transition-colors">Branded Goggles</button></li>
+            <li><button onclick="switchTab('DAY / NIGHT', true)" class="hover:text-white transition-colors">Day / Night</button></li>
+            <li><button onclick="switchTab('OPTICAL FRAMES', true)" class="hover:text-white transition-colors">Optical Frames</button></li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-400">Explore</p>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#try-on" class="hover:text-white transition-colors">AI Virtual Try-On</a></li>
+            <li><a href="#lens-lab" class="hover:text-white transition-colors">Polarized Lens Lab</a></li>
+            <li><button onclick="openStoreModal()" class="hover:text-white transition-colors">Store Locator</button></li>
+            <li><button onclick="copyCoupon('DEEP10')" class="hover:text-white transition-colors">Code: DEEP10</button></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-4 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-400">Exclusive Drops &amp; Offers</p>
+          <p class="text-sm text-slate-400">Subscribe for fresh arrivals &amp; instant VIP coupon alerts.</p>
+          <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+            <input id="newsletter-email" type="email" required placeholder="Enter your email" class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+            <button type="submit" class="px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#07090F] text-xs font-extrabold whitespace-nowrap transition-colors">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Deep Opticals. All rights reserved.</p>
+        <p>Use code <span class="text-emerald-400 font-bold">DEEP10</span> for extra 10% off at checkout.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 11. SLIDE-OVER SHOPPING BAG / CART DRAWER -->
+  <div id="cart-backdrop" onclick="toggleCart()" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[60]"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[#0B0F19] border-l border-white/15 z-[65] translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-extrabold text-lg text-white">Your Shopping Bag</h3>
+        <p class="text-[11px] text-emerald-300 font-semibold">Free hard case &amp; cloth included</p>
+      </div>
+      <button onclick="toggleCart()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 flex items-center justify-center" aria-label="Close Bag">✕</button>
+    </div>
+
+    <!-- Items List -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <!-- Footer Totals & Promo -->
+    <div class="p-5 border-t border-white/10 bg-[#07090F] space-y-4">
+      <div class="flex gap-2">
+        <input id="promo-input" type="text" placeholder="Promo code (DEEP10)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white uppercase placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+        <button onclick="applyPromo()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-emerald-400 hover:text-[#07090F] text-white text-xs font-bold transition-colors">Apply</button>
+      </div>
+
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate-400">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div id="cart-discount-row" class="hidden flex justify-between text-emerald-400 font-semibold">
+          <span>Discount (DEEP10 · 10%)</span>
+          <span id="cart-discount">-₹0</span>
+        </div>
+        <div class="flex justify-between text-slate-400 text-xs">
+          <span>Shipping</span>
+          <span class="text-emerald-400 font-semibold">FREE</span>
+        </div>
+        <div class="flex justify-between font-display font-extrabold text-base text-white pt-2 border-t border-white/10">
+          <span>Total</span>
+          <span id="cart-total">₹0</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button onclick="checkoutWhatsApp()" class="w-full py-3 rounded-xl bg-green-500 hover:bg-green-400 text-[#07090F] text-xs font-extrabold transition-colors">Order on WhatsApp</button>
+        <button onclick="completeCheckout()" class="w-full py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#07090F] text-xs font-extrabold transition-colors">Place Order</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 12. QUICK-VIEW PRODUCT MODAL -->
+  <div id="quickview-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl bg-[#0C111C] border border-white/15 rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 sm:grid-cols-2">
+      <button onclick="closeQuickView()" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/60 hover:bg-white hover:text-[#07090F] text-white text-sm flex items-center justify-center transition-colors">✕</button>
+      <div class="bg-[#07090F] aspect-square sm:aspect-auto">
+        <img id="qv-img" src="https://placehold.co/600x600/0f172a/34d399?text=Deep+Opticals" onerror="this.onerror=null;this.src='https://placehold.co/600x600/0f172a/34d399?text=Deep+Opticals';" alt="Product Preview" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-2.5">
+          <span id="qv-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-bold uppercase tracking-wider"></span>
+          <p id="qv-brand" class="text-xs text-slate-400 font-semibold"></p>
+          <h3 id="qv-title" class="font-display font-extrabold text-xl text-white leading-snug"></h3>
+          <p id="qv-color" class="text-xs text-slate-300"></p>
+          <div class="flex items-baseline gap-2 pt-1">
+            <span id="qv-price" class="font-display font-extrabold text-2xl text-emerald-300"></span>
+            <span id="qv-old-price" class="text-sm text-slate-500 line-through"></span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed pt-2">
+            Includes UV400 certified lens protection, hard travel shell, microfiber cleaning cloth, and 7-day easy exchange guarantee.
+          </p>
+        </div>
+        <div class="flex gap-2">
+          <button id="qv-add-btn" class="flex-1 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#07090F] text-xs font-extrabold transition-colors">Add To Bag</button>
+          <button id="qv-try-btn" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition-colors">Try On</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13. STORE LOCATOR MODAL -->
+  <div id="store-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-md bg-[#0C111C] border border-white/15 rounded-3xl p-6 shadow-2xl space-y-4">
+      <button onclick="closeStoreModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white hover:text-[#07090F] text-white text-sm flex items-center justify-center">✕</button>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Visit Us</span>
+        <h3 class="font-display font-extrabold text-xl text-white mt-0.5">Deep Optical · Anupgarh</h3>
+      </div>
+      <div class="space-y-2.5 text-sm text-slate-300">
+        <p><strong class="text-white">Owner:</strong> Rajdeep Khosa</p>
+        <p><strong class="text-white">Address:</strong> Dr. Prem Ratan Hospital, Jodhpur Mishthan Bhandar ke saamne wali gali, Anupgarh, Rajasthan 335701</p>
+        <p><strong class="text-white">Call:</strong> <a href="tel:+917340996524" class="hover:text-emerald-300">+91 73409 96524</a></p>
+      </div>
+      <a href="https://wa.me/917340996524?text=Namaste%20Deep%20Optical%2C%20please%20share%20the%20store%20location%20and%20frame%20details." target="_blank" rel="noopener noreferrer" class="block w-full text-center py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#07090F] text-xs font-extrabold transition-colors">
+        Get Location on WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div id="customer-order-modal" class="hidden fixed inset-0 z-[78] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="customer-order-title">
+    <div class="w-full max-w-md rounded-3xl bg-[#0C111C] border border-white/15 p-6 shadow-2xl">
+      <div class="flex items-center justify-between gap-3"><h2 id="customer-order-title" class="font-display font-extrabold text-xl">Order request</h2><button type="button" onclick="closeOrderForm()" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10">✕</button></div>
+      <p id="customer-order-summary" class="text-sm text-slate-400 mt-2 mb-4"></p>
+      <form id="customer-order-form" class="space-y-3">
+        <input name="name" required minlength="2" maxlength="100" placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white">
+        <input name="phone" required type="tel" minlength="10" maxlength="30" placeholder="Mobile number" class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white">
+        <textarea name="address" maxlength="500" placeholder="Delivery address (optional)" class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white"></textarea>
+        <p id="customer-order-error" class="text-sm text-rose-300"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#07090F] text-sm font-extrabold">Submit order request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 14. FLOATING WHATSAPP QUICK ORDER BUTTON -->
+  <a href="https://wa.me/917340996524?text=Namaste%20Deep%20Optical%2C%20I%20want%20to%20order%20eyewear." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="wa-pulse fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-green-500 hover:bg-green-400 text-[#07090F] flex items-center justify-center shadow-2xl transition-transform hover:scale-105">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.67-1.41 1.28-1.94 1.36-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.29.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.39 1.48.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.37z" />
+    </svg>
+  </a>
+
+  <!-- 15. TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] px-5 py-2.5 rounded-full bg-[#0C111C] border border-emerald-400/50 text-white text-xs font-bold shadow-2xl opacity-0 pointer-events-none translate-y-4 transition-all duration-300 whitespace-nowrap max-w-[92vw] truncate"></div>
+
+  <!-- Main Application Script (External JS File) -->
+  <script src="script.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+/* ============================================================
+DEEP OPTICALS — MASTER STYLESHEET (style.css)
+Unified dark-obsidian theme, smooth hover/scroll animations,
+glassmorphism effects, marquee ticker & AI Try-On Studio UI
+============================================================ */
+
+/* 1. Global Unified Dark Theme, Typography & Smooth Scrolling */
+html,
+body {
+background-color: #07090F;
+color: #F1F5F9;
+font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+overflow-x: hidden;
+scroll-behavior: smooth;
+}
+
+.font-display {
+font-family: 'Outfit', sans-serif;
+}
+
+/* Keep native filter menus readable on Windows and mobile browsers. */
+#brand-select,
+#subcategory-select {
+color: #F1F5F9;
+background-color: #0C111C;
+color-scheme: dark;
+min-width: 0;
+max-width: 100%;
+}
+
+#brand-select option,
+#subcategory-select option {
+color: #F1F5F9;
+background-color: #0C111C;
+}
+
+#brand-select option:checked,
+#subcategory-select option:checked {
+color: #07090F;
+background-color: #34D399;
+}
+
+@media (max-width: 639px) {
+  #brand-select,
+  #subcategory-select {
+    width: 100%;
+  }
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+width: 8px;
+height: 8px;
+}
+::-webkit-scrollbar-track {
+background: #07090F;
+}
+::-webkit-scrollbar-thumb {
+background: #1E293B;
+border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #34D399;
+}
+
+/* Slim Scrollbar inside Try-On Design List & Cart Drawer */
+#tryon-frame-grid::-webkit-scrollbar,
+#cart-items::-webkit-scrollbar {
+width: 5px;
+}
+#tryon-frame-grid::-webkit-scrollbar-track,
+#cart-items::-webkit-scrollbar-track {
+background: rgba(255, 255, 255, 0.03);
+border-radius: 999px;
+}
+#tryon-frame-grid::-webkit-scrollbar-thumb,
+#cart-items::-webkit-scrollbar-thumb {
+background: rgba(52, 211, 153, 0.35);
+border-radius: 999px;
+}
+#tryon-frame-grid::-webkit-scrollbar-thumb:hover,
+#cart-items::-webkit-scrollbar-thumb:hover {
+background: rgba(52, 211, 153, 0.7);
+}
+
+/* 2. Gradient Scroll Progress Bar (Top Edge) */
+#scroll-progress {
+background: linear-gradient(90deg, #10B981, #34D399, #FDE68A, #38BDF8);
+transform-origin: left center;
+transform: scaleX(0);
+will-change: transform;
+}
+
+/* 3. Shimmer Light-Sweep Effect for Top Announcement Bar */
+@keyframes shimmerSweep {
+0% {
+transform: translateX(-100%);
+}
+100% {
+transform: translateX(220%);
+}
+}
+
+.promo-shimmer::after {
+content: '';
+position: absolute;
+inset: 0;
+width: 45%;
+background: linear-gradient(
+90deg,
+transparent,
+rgba(255, 255, 255, 0.14),
+transparent
+);
+animation: shimmerSweep 4.5s ease-in-out infinite;
+pointer-events: none;
+}
+
+/* 4. Infinite Brand Marquee Ticker (Pause on Hover) */
+@keyframes marqueeScroll {
+0% {
+transform: translateX(0);
+}
+100% {
+transform: translateX(-50%);
+}
+}
+
+.marquee-track {
+display: flex;
+width: max-content;
+animation: marqueeScroll 30s linear infinite;
+will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track {
+animation-play-state: paused;
+}
+
+/* 5. Subtle Levitating Float Animation for Hero Product Cards */
+@keyframes floatSlow {
+0%,
+100% {
+transform: translateY(0px);
+}
+50% {
+transform: translateY(-10px);
+}
+}
+
+.animate-float {
+animation: floatSlow 6s ease-in-out infinite;
+will-change: transform;
+}
+
+/* 6. Glossy Card Sheen & Smooth Hover Lift for Product Grid */
+.product-card {
+position: relative;
+transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+border-color 0.3s ease,
+box-shadow 0.35s ease;
+will-change: transform;
+}
+
+.product-card:hover {
+transform: translateY(-5px);
+border-color: rgba(52, 211, 153, 0.45);
+box-shadow: 0 24px 48px -20px rgba(16, 185, 129, 0.28);
+}
+
+.card-sheen::before {
+content: '';
+position: absolute;
+top: 0;
+left: -85%;
+width: 55%;
+height: 100%;
+background: linear-gradient(
+110deg,
+transparent,
+rgba(255, 255, 255, 0.14),
+transparent
+);
+transform: skewX(-18deg);
+transition: left 0.75s ease;
+pointer-events: none;
+z-index: 5;
+}
+
+.product-card:hover .card-sheen::before {
+left: 135%;
+}
+
+/* 7. Scroll Reveal Section Animations */
+.reveal {
+/* Keep page content visible even if the animation observer or JavaScript fails. */
+opacity: 1;
+transform: translateY(0);
+transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* 8. AI Virtual Try-On Studio Realism, Auto-Fit & Laser Scanner */
+.tryon-glasses-smooth {
+transition: left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+will-change: left, top, width, transform;
+}
+
+.tryon-glasses-smooth.is-dragging,
+.tryon-glasses-smooth.is-live {
+transition: none !important;
+}
+
+/* Scanning Laser Sweep Line */
+@keyframes scanLaser {
+0% {
+top: 8%;
+opacity: 0;
+}
+15% {
+opacity: 1;
+}
+85% {
+opacity: 1;
+}
+100% {
+top: 88%;
+opacity: 0;
+}
+}
+
+.scan-laser-line {
+animation: scanLaser 1.6s ease-in-out infinite;
+}
+
+/* Emerald Lock-On Ring when Auto-Fit Completes */
+.tryon-fit-flash::after {
+content: '';
+position: absolute;
+inset: -6px;
+border-radius: 18px;
+border: 1.5px solid rgba(52, 211, 153, 0.85);
+pointer-events: none;
+animation: fadeRing 0.7s ease-out forwards;
+}
+
+@keyframes fadeRing {
+0% {
+opacity: 0.9;
+transform: scale(1.06);
+}
+100% {
+opacity: 0;
+transform: scale(0.98);
+}
+}
+
+/* Active Selected Frame Card inside Try-On Studio */
+.tryon-thumb-active {
+background: linear-gradient(
+145deg,
+rgba(16, 185, 129, 0.2),
+rgba(16, 185, 129, 0.06)
+);
+border-color: rgba(52, 211, 153, 0.85) !important;
+box-shadow: 0 10px 25px -10px rgba(16, 185, 129, 0.45);
+}
+
+/* Mirror Front Camera Video Feed */
+.tryon-mirror-video {
+transform: scaleX(-1);
+}
+
+/* 9. Hero Slider Crossfade & Motion */
+.hero-slide {
+opacity: 0;
+pointer-events: none;
+transform: translateY(14px);
+transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.hero-slide.active {
+opacity: 1;
+pointer-events: auto;
+transform: translateY(0);
+}
+
+/* 10. Navbar Mega Menu Hover & Focus Reveal */
+.mega-group:hover .mega-panel,
+.mega-group:focus-within .mega-panel {
+opacity: 1;
+visibility: visible;
+transform: translateY(0);
+}
+
+.mega-panel {
+opacity: 0;
+visibility: hidden;
+transform: translateY(10px);
+transition: opacity 0.22s ease,
+transform 0.22s ease,
+visibility 0.22s ease;
+}
+
+/* 11. Floating WhatsApp Quick-Order Pulse Ring */
+@keyframes waPulse {
+0% {
+transform: scale(1);
+opacity: 0.65;
+}
+100% {
+transform: scale(1.55);
+opacity: 0;
+}
+}
+
+.wa-pulse::before {
+content: '';
+position: absolute;
+inset: 0;
+border-radius: 9999px;
+background: #22C55E;
+animation: waPulse 2.2s ease-out infinite;
+z-index: -1;
+}
+
+/* 12. Subtle Accessibility Support for Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+.animate-float,
+.marquee-track,
+.promo-shimmer::after,
+.scan-laser-line,
+.wa-pulse::before {
+animation: none !important;
+}
+.reveal {
+opacity: 1;
+transform: none;
+transition: none;
+}
+}
