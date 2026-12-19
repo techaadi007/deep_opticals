@@ -1383,7 +1383,7 @@ document.getElementById('customer-order-form')?.addEventListener('submit', async
   try {
     const response = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ customer: { name: fields.get('name'), phone: fields.get('phone'), address: fields.get('address') }, items: pendingOrderItems }) });
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Could not submit order.');
+    if (!response.ok) { const error = new Error(data.error || 'Could not submit order.'); error.status = response.status; throw error; }
     const itemLines = pendingOrderItems.map(i => { const p = PRODUCTS.find(x => x.id === Number(i.productId)); return `${p?.brand || ''} ${p?.title || ''} x${i.quantity}`; });
     const message = `Namaste Deep Optical! Order request ${data.orderId}\nCustomer: ${fields.get('name')}\nPhone: ${fields.get('phone')}\n${fields.get('address') ? `Address: ${fields.get('address')}\n` : ''}${itemLines.join('\n')}\nPlease confirm price and delivery.`;
     if (whatsappTab) whatsappTab.location.href = `https://wa.me/917340996524?text=${encodeURIComponent(message)}`;
@@ -1391,7 +1391,20 @@ document.getElementById('customer-order-form')?.addEventListener('submit', async
     if (submittedCartOrder) { cart = []; promoApplied = false; updateCartUI(); }
     if (Array.isArray(data.products)) { /* server may include refreshed stock in future */ }
     showToast(`Order request saved: ${data.orderId}`);
-  } catch (err) { if (whatsappTab) whatsappTab.close(); error.textContent = `${err.message} (Please open the site through start.bat.)`; }
+  } catch (err) {
+    if (err.status === 503) {
+      const lines = pendingOrderItems.map(i => { const p = PRODUCTS.find(x => x.id === Number(i.productId)); return `${p?.brand || ''} ${p?.title || ''} x${i.quantity}`; });
+      const message = `Namaste Deep Optical! I want to order:\nCustomer: ${fields.get('name')}\nPhone: ${fields.get('phone')}\n${fields.get('address') ? `Address: ${fields.get('address')}\n` : ''}${lines.join('\n')}\nPlease confirm price and availability.`;
+      if (whatsappTab) whatsappTab.location.href = `https://wa.me/917340996524?text=${encodeURIComponent(message)}`;
+      else window.open(`https://wa.me/917340996524?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      closeOrderForm(); form.reset();
+      if (submittedCartOrder) { cart = []; promoApplied = false; updateCartUI(); }
+      showToast('Cloud order log is not connected yet; order details opened in WhatsApp.');
+    } else {
+      if (whatsappTab) whatsappTab.close();
+      error.textContent = err.message;
+    }
+  }
   finally { submit.disabled = false; submit.textContent = 'Submit order request'; }
 });
 

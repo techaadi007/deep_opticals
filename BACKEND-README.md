@@ -21,4 +21,19 @@ The provided PDFs did not include confirmed prices or live stock counts, so exis
 
 ## Public hosting
 
-This folder is configured for local use. To accept orders over the public internet, deploy the Node server on a hosting provider with HTTPS and persistent storage, set `ADMIN_PASSWORD` securely in the host's environment, and set `NODE_ENV=production`. Do not expose the local `127.0.0.1` server to the internet. The JSON storage is intended for a single server instance; a multi-server shop should use a managed database.
+### Vercel
+
+Vercel does not keep writes to a project's files between serverless invocations. The root `server.js` is for local use; Vercel uses the separate function handlers in `api/`. The storefront can display its bundled catalog before a database is connected, but order saving, cloud admin login, product edits, stock changes, and uploaded product images need a persistent database.
+
+1. Create a Supabase project that belongs to this shop. Do not use a different site's database.
+2. In that project's SQL Editor, run `supabase/schema.sql`, then `supabase/seed.sql` to create tables/storage and load the 95 current catalog items.
+3. In Vercel → Project → Settings → Environment Variables, add these for Production (and Preview if needed):
+   - `SUPABASE_URL` — Project URL from Supabase Project Settings → API.
+   - `SUPABASE_SERVICE_ROLE_KEY` — secret service-role key from the same API settings. Keep it server-side; never add it to frontend code or a GitHub file.
+   - `ADMIN_PASSWORD` — a new private password of at least 10 characters.
+   - `SESSION_SECRET` — a separate random secret, at least 32 characters.
+4. Confirm the Vercel project's Root Directory is the repository root and Framework Preset is **Other**, then redeploy the `main` branch.
+
+`/api/health` reports whether the database environment is configured. If it is not, the public site still serves the bundled catalog and order requests fall back to WhatsApp; cloud orders and the admin panel show a setup message. After the database and Vercel environment variables are set, the serverless APIs save orders and product changes to Supabase. The service-role key is only read by server-side functions.
+
+The local `start.bat` backend remains available and stores local data in `backend-data/`. Local JSON orders are excluded from GitHub. A Vercel deployment and a local server do not share order records.
